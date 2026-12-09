@@ -1,15 +1,8 @@
-# 🔐 SuperCoolPasswordChecker (V1)
+# 🔐 Slither.AI (V1)
 
-A lightweight Python CLI tool that calculates how long it would take a high-speed computer to brute-force crack a lowercase password.
+A lightweight Python CLI tool that includes several different functions, including a calculator and a password checker.
 
 Built as my first milestone project while completing **Module 2 of Cisco's Python Essentials** course.
-
----
-
-## ✨ Current Features (V1)
-- **User Greetings & Password Input:** Greets the user and prompts for a lowercase password.
-- **Brute-Force Math Engine:** Calculates total unique combinations using 26 ** length_of_password.
-- **Multi-Unit Time Breakdown:** Estimates crack time across seconds, hours, days, and years.
 
 ---
 
