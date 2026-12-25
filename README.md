@@ -1,6 +1,6 @@
-# 🔐 Slither.AI (V1.0.0)
+# 🔐 Slither.AI (V1.1.0)
 
-A lightweight Python tool that includes several different functions, including a calculator, number sorter and a password checker.
+A lightweight Python tool that includes several different functions, including a calculator, number sorter, chatbot and a password checker.
 
 Built as my first milestone project while completing **Module 2 of Cisco's Python Essentials** course.
 
