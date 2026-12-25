@@ -1,11 +1,16 @@
-print("===SLITHER.AI, v1.1.0===")
+print("===SLITHER.AI, v1.1.1===")
 line = "---------------"
 print(line)
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import random
+import time
+
+greetings_1_1 = ["Yo", "Hello", "Wazzup", "Aye", "Hey", "Whats Up"]
+greetings_1_2 = ["How can I assist you?", "Whats on your mind?", "Anything I can help with?",\
+"What do you need help with?", "Fang, at your service!"]
 username = input("Enter username: ") #asks user for name
 
-print("Hello,", username + ". How can I help you today?\n")
+print(random.choice(greetings_1_1) + ",", username + "! " + random.choice(greetings_1_2) + "\n")
 
     
 all_services = ["Password Cracker", "Calculator", "Number Sorter", "Chatbot"]
@@ -40,10 +45,6 @@ while selection_num == 0:
         time_to_crack_days = time_to_crack_hours / 24 #Days
         time_to_crack_years = time_to_crack_days / 365 #Years
         
-        
-        
-        line = "---------------"
-        
         #RESULTS
         print(line)
         print("Your Password:", user_input)
@@ -66,8 +67,7 @@ while selection_num == 0:
             #Years
             print(f"{time_to_crack_years:,.2f} Years")
             #Generates Robot-Guessing Time
-            print(f"if a robot could guess {machine_guesses:,.1f} guesses a second.")
-            print("")
+        print(f"if a robot could guess {machine_guesses:,.1f} guesses a second.")
         print(line)
         session_token = int(input("Select 1 to end session, and 0 to select another service: "))
         if session_token == 0:
@@ -138,16 +138,16 @@ while selection_num == 0:
             "Select 0 to go to Main Menu: ")
             print(line)
             all_questions = ["Current Time", "Fun Activities", "Interesting Facts"]
-            available_questions = ["Current Time", "Fun Activities"]
+            available_questions = ["Current Time", "Fun Activities", "Interesting Facts"]
         
             if initial_contact == "Current Time" and initial_contact in available_questions:
-                now = datetime.now()
-                formatted_time = now.strftime("%A, %B %d, %Y at %I:%M:%S %p")
-                print("The current date and time is", formatted_time, "UTC")
+                est = timezone(timedelta(hours=-5), name="EST")
+                dt = datetime.now(est)
+                print("The current date/time is", dt.strftime("%b %d, %Y at %I:%M %p"))  
+                # MONTH DAY, YEAR at TIME AM/PM
                 print(line)
-                
                 response = input("Is there anything you'd like assistance with?: ")
-                if response == "Yes":
+                if response in ["Yes", "yea", "Yea", "Yeah", "yes", "yeah", "Y", "y"]:
                     continue
                 else:
                     print(line)
@@ -165,14 +165,13 @@ while selection_num == 0:
                 "Deep Clean", "Family Time", "Digital Cleanup"]
                 activity_value = 0
      
-                activity_num = random.randint(0, 9)
-                chosen_activity = activities[activity_num]
+                chosen_activity = random.choice(activities)
                 response = input("How about...\n" + chosen_activity + "?: ")
                 if response in ["Yes", "yes", "Y", "y"]:
                     print("Great! I'm so glad you liked it, " + username + "!")
                     print(line)
                     response = input("Is there anything you'd like assistance with?: ")
-                    if response == "Yes":
+                    if response in ["Yes", "yea", "Yea", "Yeah", "yes", "yeah", "Y", "y"]:
                         continue
                     else:
                         print(line)
@@ -191,11 +190,44 @@ while selection_num == 0:
                 continue
             elif initial_contact == "0":
                 chatbot_token = 1
+                
+            elif initial_contact == "Interesting Facts" and initial_contact in available_questions:
+                facts = ["Spain won the 2026 FIFA World Cup", \
+                "The oldest person in recorded history was Jeanne Calment, who died at 122",\
+                "Usain Bolt is the fastest person in the world",\
+                "Liechtenstein has the highest GDP per capita",\
+                "Cristiano Ronaldo has scored the most goals in soccer history",\
+                "My developer is the best Python Coder ever",\
+                #hehe
+                "Rice is the most eaten food in the world",\
+                "LEGO is considered the most popular toy of all time",\
+                "MrBeast is the largest Youtuber in the world",
+                "Michel Lotito eat an entire Cessna 150 between 1978 and 1980",]
+                print("Did you know that... " + random.choice(facts) +"?")
+                response = input()
+                if response in ["No!", "No", "no!", "no", "n", "N"]:
+                    print("Great! I'm so glad you liked it, " + username + "!")
+                    print(line)
+                    response = input("Is there anything you'd like assistance with?: ")
+                    if response in ["Yes", "yea", "Yea", "Yeah", "yes", "yeah", "Y", "y"]:
+                        continue
+                    else:
+                        print(line)
+                        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
+                        if session_token == 0:
+                            break
+                        else:
+                            chatbot_token = 1
+                            selection_num = 1
+                            break
+                else:
+                    print("Please select 'Interesting Facts' in the menu.")
+                    continue
             else:
                 print("Error 404 -- Page Not Found!")
                 continue
         
-     
+
     elif service_selection not in available_services and service_selection in all_services:
         print("Error--Service is not available!")
         print(line)
@@ -211,5 +243,5 @@ while selection_num == 0:
     else:
         print("Error Code 404 - Page Not Found---Please try again!") #if the user
         #selects a service that is not available
-        break
+        continue
 print("That's all, " + username + "!" )
