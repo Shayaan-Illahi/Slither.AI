@@ -1,23 +1,27 @@
-print("===SLITHER.AI, v1.0.0===")
+print("===SLITHER.AI, v1.1.0===")
 line = "---------------"
 print(line)
+from datetime import datetime
+import random
 username = input("Enter username: ") #asks user for name
 
-all_services = ["Password Cracker", "Calculator", "Number Sorter"]
+print("Hello,", username + ". How can I help you today?\n")
+
+    
+all_services = ["Password Cracker", "Calculator", "Number Sorter", "Chatbot"]
 #lists ALL services
-available_services = ["Password Cracker", "Calculator", "Number Sorter"]
+available_services = ["Password Cracker", "Calculator", "Number Sorter", "Chatbot"]
 #lists all available services
 selection_num = 0
-
+chatbot_token = 0
 while selection_num == 0:
-    print("\n")
-    print("What service would you like?: \n" \
+    print("Please select from the following services: \n"\
     "Calculator\n" \
     "Password Cracker\n" \
     "Number Sorter\n" \
+    "Chatbot \n" \
     "Select 0 to End Session")
-    service_selection = input("Select from the above services: ") #selects service
-    print("\n" * 4) #makes 4-line gap for next question
+    service_selection = input(" ") #selects service
     
     if service_selection == "Password Cracker" and service_selection in available_services: #if the user picks password cracker
         user_input = input("Enter Password Here: ") #asks user for password
@@ -78,14 +82,15 @@ while selection_num == 0:
         addition = vari_a + vari_b
         subtraction = vari_a - vari_b
         multiply = vari_a * vari_b
-        division = vari_a // vari_b
-        
         print("Addition: " + str(addition))
         print("Subtraction: " + str(subtraction))
         print(line)
         print("Multiplication: " + str(multiply))
-        print("Division: " + str(division))
-        print(line)
+        if vari_b != 0:
+            division = vari_a / vari_b
+            print("Division: " + str(division))
+        else:
+            print("Cannot divide by zero!")
         
         print(line)
         session_token = int(input("Select 1 to end session, and 0 to select another service: "))
@@ -118,14 +123,93 @@ while selection_num == 0:
             continue
         else:
             selection_num = 1
+    
+    elif service_selection == "Chatbot" and service_selection in available_services:
+        chatbot_token = 0
+        while chatbot_token == 0:
+            print(line)
+            print("Welcome to the Slither.AI chatbot page!\n"\
+            "My name is Fang, your personal assistant.")
+            print("How can I help you, " + username + "?\n", line)
+            initial_contact = input("Select from the following:\n"
+            "\nCurrent Time\n"\
+            "Fun Activities\n"\
+            "Interesting Facts\n"\
+            "Select 0 to go to Main Menu: ")
+            print(line)
+            all_questions = ["Current Time", "Fun Activities", "Interesting Facts"]
+            available_questions = ["Current Time", "Fun Activities"]
         
+            if initial_contact == "Current Time" and initial_contact in available_questions:
+                now = datetime.now()
+                formatted_time = now.strftime("%A, %B %d, %Y at %I:%M:%S %p")
+                print("The current date and time is", formatted_time, "UTC")
+                print(line)
+                
+                response = input("Is there anything you'd like assistance with?: ")
+                if response == "Yes":
+                    continue
+                else:
+                    print(line)
+                    session_token = int(input("Select 1 to end session, and 0 to select another service: "))
+                    if session_token == 0:
+                        break
+                    else:
+                        chatbot_token = 1
+                        selection_num = 1
+                        break
+                
+            elif initial_contact == "Fun Activities" and initial_contact in available_questions:
+                activities = ["Volleyball", "Soccer", "Haircut", "Boys/Girls Night Out",\
+                "Reading Without Purpose", "Gaming Night", "Design Something Random",\
+                "Deep Clean", "Family Time", "Digital Cleanup"]
+                activity_value = 0
+     
+                activity_num = random.randint(0, 9)
+                chosen_activity = activities[activity_num]
+                response = input("How about...\n" + chosen_activity + "?: ")
+                if response in ["Yes", "yes", "Y", "y"]:
+                    print("Great! I'm so glad you liked it, " + username + "!")
+                    print(line)
+                    response = input("Is there anything you'd like assistance with?: ")
+                    if response == "Yes":
+                        continue
+                    else:
+                        print(line)
+                        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
+                        if session_token == 0:
+                            break
+                        else:
+                            chatbot_token = 1
+                            selection_num = 1
+                            break
+                else:
+                    print("Please select 'Fun Activities' in the menu.")
+                    continue
+            elif initial_contact not in available_questions and initial_contact in all_questions:
+                print("This question: " + initial_contact +  " is still being programmed!")
+                continue
+            elif initial_contact == "0":
+                chatbot_token = 1
+            else:
+                print("Error 404 -- Page Not Found!")
+                continue
+        
+     
     elif service_selection not in available_services and service_selection in all_services:
         print("Error--Service is not available!")
-        continue
+        print(line)
+        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
+        if session_token == 0:
+            continue
+        else:
+            selection_num = 1
+            
+            
     elif service_selection == "0":
         selection_num = 1
     else:
-        print("Error Code 404 - Page Not Found---Please try aagin!") #if the user
+        print("Error Code 404 - Page Not Found---Please try again!") #if the user
         #selects a service that is not available
-        continue
-    print("That's all, " + username + "!" )
+        break
+print("That's all, " + username + "!" )
