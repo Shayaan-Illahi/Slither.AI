@@ -1,4 +1,4 @@
-print("===SLITHER.AI, v1.1.1===")
+print("===SLITHER.AI, v1.1.2===")
 line = "---------------"
 print(line)
 from datetime import datetime, timedelta, timezone
@@ -7,7 +7,7 @@ import time
 
 greetings_1_1 = ["Yo", "Hello", "Wazzup", "Aye", "Hey", "Whats Up"]
 greetings_1_2 = ["How can I assist you?", "Whats on your mind?", "Anything I can help with?",\
-"What do you need help with?", "Fang, at your service!"]
+"What do you need help with?","How can I help you?", "How're you doing?", "Fang, at your service!"]
 username = input("Enter username: ") #asks user for name
 
 print(random.choice(greetings_1_1) + ",", username + "! " + random.choice(greetings_1_2) + "\n")
@@ -130,7 +130,7 @@ while selection_num == 0:
             print(line)
             print("Welcome to the Slither.AI chatbot page!\n"\
             "My name is Fang, your personal assistant.")
-            print("How can I help you, " + username + "?\n", line)
+            print(random.choice(greetings_1_2), "\n", line)
             initial_contact = input("Select from the following:\n"
             "\nCurrent Time\n"\
             "Fun Activities\n"\
@@ -160,9 +160,9 @@ while selection_num == 0:
                         break
                 
             elif initial_contact == "Fun Activities" and initial_contact in available_questions:
-                activities = ["Volleyball", "Soccer", "Haircut", "Boys/Girls Night Out",\
-                "Reading Without Purpose", "Gaming Night", "Design Something Random",\
-                "Deep Clean", "Family Time", "Digital Cleanup"]
+                activities = ["Volleyball", "Soccer", "A Haircut", "A Boys/Girls Night Out",\
+                "Reading Without Purpose", "A Gaming Night", "Designing Something Random",\
+                "A Deep Clean", "Family Time", "A Digital Cleanup"]
                 activity_value = 0
      
                 chosen_activity = random.choice(activities)
@@ -229,7 +229,7 @@ while selection_num == 0:
         
 
     elif service_selection not in available_services and service_selection in all_services:
-        print("Error--Service is not available!")
+        print("Error--Service: " + "'" + service_selection + "'" + " is not available!") #if the service is listed but not available
         print(line)
         session_token = int(input("Select 1 to end session, and 0 to select another service: "))
         if session_token == 0:
@@ -242,6 +242,6 @@ while selection_num == 0:
         selection_num = 1
     else:
         print("Error Code 404 - Page Not Found---Please try again!") #if the user
-        #selects a service that is not available
+        #selects a service that does not exist
         continue
 print("That's all, " + username + "!" )
