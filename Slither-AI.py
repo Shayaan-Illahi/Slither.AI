@@ -1,18 +1,35 @@
-print("===SLITHER.AI, v1.1.3===")
+print("===SLITHER.AI, v1.1.4===")
 line = "---------------"
 print(line)
 from datetime import datetime, timedelta, timezone
 import random
 import time
 
+def service_inquiry():
+    print(line)
+    choice = input("Select 1 to end session, or 0 for another service: ").strip()
+    return choice != "0"
+    
+def chatbot_inquiry(chatbot_token, selection_num):
+    print(line)
+    response = input("Is there anything you'd like assistance with?: ").strip().lower()
+    if response in ["yes", "yea", "yeah", "y"]:
+        return 0, 0  # stay in chatbot, stay in main loop
+
+    else:
+        print(line)
+        choice = input("Select 1 to end session, and 0 to select another service: ").strip()
+        if choice == "0":
+            return 1, 0  # exit chatbot, stay in main loop
+        return 1, 1      # exit chatbot, exit main loop
+
 greetings_1_1 = ["Yo", "Hello", "Wazzup", "Aye", "Hey", "Whats Up"]
 greetings_1_2 = ["How can I assist you?", "Whats on your mind?", "Anything I can help with?",\
 "What do you need help with?","How can I help you?", "How're you doing?", "Fang, at your service!"]
-username = input("Enter username: ") #asks user for name
 
+username = input("\nEnter username: ") #asks user for name
 print(random.choice(greetings_1_1) + ",", username + "! " + random.choice(greetings_1_2) + "\n")
 
-    
 all_services = ["Password Cracker", "Calculator", "Number Sorter", "Chatbot"]
 #lists ALL services
 available_services = ["Password Cracker", "Calculator", "Number Sorter", "Chatbot"]
@@ -38,7 +55,6 @@ while selection_num == 0:
         #to the power of the length of password
         
         machine_guesses = 10000000000 #per second
-        
         
         time_to_crack_seconds = unique_combinations / machine_guesses #Seconds
         time_to_crack_hours = (time_to_crack_seconds / 60) / 60 #Hours
@@ -68,12 +84,12 @@ while selection_num == 0:
             print(f"{time_to_crack_years:,.2f} Years")
             #Generates Robot-Guessing Time
         print(f"if a robot could guess {machine_guesses:,.1f} guesses a second.")
-        print(line)
-        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
-        if session_token == 0:
-            continue
+
+        if service_inquiry(): #function
+            break
         else:
-            selection_num = 1
+            continue
+        
     elif service_selection == "Calculator" and service_selection in available_services: #if the selected service is calculator
         vari_a = float(input("Input Variable A: "))
         vari_b = float(input("Input Variable B: "))
@@ -92,12 +108,10 @@ while selection_num == 0:
         else:
             print("Cannot divide by zero!")
         
-        print(line)
-        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
-        if session_token == 0:
-            continue
+        if service_inquiry(): #function
+            break
         else:
-            selection_num = 1
+            continue
     
     elif service_selection == "Number Sorter" and service_selection in available_services:
         my_list = []
@@ -117,12 +131,10 @@ while selection_num == 0:
         print("The sorted list:", my_list)
         print("The unique-only list:", list_filter)
     
-        print(line)
-        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
-        if session_token == 0:
-            continue
+        if service_inquiry(): #function
+            break
         else:
-            selection_num = 1
+            continue
     
     elif service_selection == "Chatbot" and service_selection in available_services:
         chatbot_token = 0
@@ -148,19 +160,10 @@ while selection_num == 0:
                 dt = datetime.now(est)
                 print("The current date/time is", dt.strftime("%b %d, %Y at %I:%M %p"))  
                 # MONTH DAY, YEAR at TIME AM/PM
-                print(line)
-                response = input("Is there anything you'd like assistance with?: ")
-                if response in ["Yes", "yea", "Yea", "Yeah", "yes", "yeah", "Y", "y"]:
-                    continue
-                else:
-                    print(line)
-                    session_token = int(input("Select 1 to end session, and 0 to select another service: "))
-                    if session_token == 0:
-                        break
-                    else:
-                        chatbot_token = 1
-                        selection_num = 1
-                        break
+                
+                chatbot_token, selection_num = chatbot_inquiry(chatbot_token, selection_num) #function
+                if chatbot_token == 1:
+                    break
                 
             elif initial_contact == "Fun Activities" and initial_contact in available_questions:
                 activities = ["Volleyball", "Soccer", "A Haircut", "A Boys/Girls Night Out",\
@@ -172,19 +175,10 @@ while selection_num == 0:
                 response = input("How about...\n" + chosen_activity + "?: ")
                 if response in ["Yes", "yes", "Y", "y"]:
                     print("Great! I'm so glad you liked it, " + username + "!")
-                    print(line)
-                    response = input("Is there anything you'd like assistance with?: ")
-                    if response in ["Yes", "yea", "Yea", "Yeah", "yes", "yeah", "Y", "y"]:
-                        continue
-                    else:
-                        print(line)
-                        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
-                        if session_token == 0:
-                            break
-                        else:
-                            chatbot_token = 1
-                            selection_num = 1
-                            break
+                    
+                    chatbot_token, selection_num = chatbot_inquiry(chatbot_token, selection_num) #function
+                    if chatbot_token == 1:
+                        break
                 else:
                     print("Please select 'Fun Activities' in the menu.")
                     continue
@@ -193,8 +187,7 @@ while selection_num == 0:
                 continue
             elif initial_contact == "0":
                 chatbot_token = 1
-                
-                
+            
             elif initial_contact == "Influential People" and initial_contact in available_questions:
                 people = ["Muhammad", "Isaac Newton", "Jesus Christ",\
                 "Buddha", "Confucius", "St. Paul", "Ts'ai Lun", \
@@ -228,7 +221,6 @@ while selection_num == 0:
                 chosen_person = people[num]
                 rank = num + 1
                 
-                
                 if num == 2 or num == 22 or num == 32 \
                 or num == 42 or num == 52 or num == 62 or num == 72 or \
                 num == 82:
@@ -241,20 +233,10 @@ while selection_num == 0:
                     
                 print(chosen_person, "is the", str(rank) + suffix, \
                 "most influential person of all time!")
-                print(line)
-                response = input("Is there anything you'd like assistance with?: ")
-                if response in ["Yes", "yea", "Yea", "Yeah", "yes", "yeah", "Y", "y"]:
-                    continue
-                else:
-                    print(line)
-                    session_token = int(input("Select 1 to end session, and 0 to select another service: "))
-                    if session_token == 0:
-                        break
-                    else:
-                        chatbot_token = 1
-                        selection_num = 1
-                        break
-
+                
+                chatbot_token, selection_num = chatbot_inquiry(chatbot_token, selection_num) #function
+                if chatbot_token == 1:
+                    break
 
             elif initial_contact == "Interesting Facts" and initial_contact in available_questions:
                 facts = ["Spain won the 2026 FIFA World Cup", \
@@ -272,19 +254,10 @@ while selection_num == 0:
                 response = input()
                 if response in ["No!", "No", "no!", "no", "n", "N"]:
                     print("Great! I'm so glad you liked it, " + username + "!")
-                    print(line)
-                    response = input("Is there anything you'd like assistance with?: ")
-                    if response in ["Yes", "yea", "Yea", "Yeah", "yes", "yeah", "Y", "y"]:
-                        continue
-                    else:
-                        print(line)
-                        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
-                        if session_token == 0:
-                            break
-                        else:
-                            chatbot_token = 1
-                            selection_num = 1
-                            break
+                    
+                    chatbot_token, selection_num = chatbot_inquiry(chatbot_token, selection_num) #function
+                    if chatbot_token == 1:
+                        break
                 else:
                     print("Please select 'Interesting Facts' in the menu.")
                     continue
@@ -292,16 +265,13 @@ while selection_num == 0:
                 print("Error 404 -- Page Not Found!")
                 continue
         
-
     elif service_selection not in available_services and service_selection in all_services:
         print("Error--Service: " + "'" + service_selection + "'" + " is not available!") #if the service is listed but not available
-        print(line)
-        session_token = int(input("Select 1 to end session, and 0 to select another service: "))
-        if session_token == 0:
-            continue
+        
+        if service_inquiry(): #function
+            break
         else:
-            selection_num = 1
-            
+            continue
             
     elif service_selection == "0":
         selection_num = 1
