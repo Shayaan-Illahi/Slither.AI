@@ -1,4 +1,4 @@
-print("===SLITHER.AI, v1.1.2===")
+print("===SLITHER.AI, v1.1.3===")
 line = "---------------"
 print(line)
 from datetime import datetime, timedelta, timezone
@@ -135,10 +135,13 @@ while selection_num == 0:
             "\nCurrent Time\n"\
             "Fun Activities\n"\
             "Interesting Facts\n"\
+            "Influential People\n"\
             "Select 0 to go to Main Menu: ")
             print(line)
-            all_questions = ["Current Time", "Fun Activities", "Interesting Facts"]
-            available_questions = ["Current Time", "Fun Activities", "Interesting Facts"]
+            all_questions = ["Current Time", "Fun Activities", "Interesting Facts", \
+            "Influential People"]
+            available_questions = ["Current Time", "Fun Activities", "Interesting Facts",\
+            "Influential People"]
         
             if initial_contact == "Current Time" and initial_contact in available_questions:
                 est = timezone(timedelta(hours=-5), name="EST")
@@ -191,6 +194,68 @@ while selection_num == 0:
             elif initial_contact == "0":
                 chatbot_token = 1
                 
+                
+            elif initial_contact == "Influential People" and initial_contact in available_questions:
+                people = ["Muhammad", "Isaac Newton", "Jesus Christ",\
+                "Buddha", "Confucius", "St. Paul", "Ts'ai Lun", \
+                "Johann Gutenberg", "Christopher Columbus", \
+                "Albert Einstein", "Louis Pasteur", "Galileo Galilei", \
+                "Aristotle", "Euclid", "Moses", "Charles Darwin", \
+                "Shih Huang Ti", "Augustus Caesar", "Nicolaus Copernicus", \
+                "Antoine Laurent Lavoisier", "Constantine the Great", \
+                "James Watt", "Michael Faraday", "James Clerk Maxwell", \
+                "Martin Luther", "George Washington", "Karl Marx", \
+                "Orville Wright and Wilbur Wright", "Genghis Khan", \
+                "Adam Smith", "Edward de Vere", "John Dalton", \
+                "Alexander the Great", "Napoleon Bonaparte", \
+                "Thomas Edison", "Antony van Leeuwenhoek", \
+                "William T. G. Morton", "Guglielmo Marconi", "Adolf Hitler", \
+                "Plato", "Oliver Cromwell", "Alexander Graham Bell", \
+                "Alexander Fleming", "John Locke", "Ludwig van Beethoven",\
+                "Werner Heisenberg", "Louis Daguerre", "Simon Bolivar", \
+                "Rene Descartes", "Michelangelo", "Pope Urban II", \
+                "'Umar ibn al-Khattab", "Asoka", "St. Augustine", \
+                "William Harvey", "Ernest Rutherford", "John Calvin", \
+                "Gregor Mendel", "Max Planck", "Joseph Lister",\
+                "Nikolaus August Otto", "Francisco Pizarro", \
+                "Hernando Cortes", "Thomas Jefferson", "Queen Isabella I",\
+                "Joseph Stalin", "Julius Caesar", "William the Conqueror", \
+                "Sigmund Freud", "Edward Jenner", "William Conrad Rontgen",\
+                "Johann Sebastian Bach", "LaoTzu", "Voltaire", \
+                "Johannes Kepler"]
+                
+                num = random.randint(0, len(people) - 1)
+                chosen_person = people[num]
+                rank = num + 1
+                
+                
+                if num == 2 or num == 22 or num == 32 \
+                or num == 42 or num == 52 or num == 62 or num == 72 or \
+                num == 82:
+                    suffix = "nd"
+                elif num == 3 or num == 23 or num == 33 or num == 43 \
+                or num == 53 or num == 63 or num == 73 or num == 83:
+                    suffix = "rd"
+                else:
+                    suffix = "th"
+                    
+                print(chosen_person, "is the", str(rank) + suffix, \
+                "most influential person of all time!")
+                print(line)
+                response = input("Is there anything you'd like assistance with?: ")
+                if response in ["Yes", "yea", "Yea", "Yeah", "yes", "yeah", "Y", "y"]:
+                    continue
+                else:
+                    print(line)
+                    session_token = int(input("Select 1 to end session, and 0 to select another service: "))
+                    if session_token == 0:
+                        break
+                    else:
+                        chatbot_token = 1
+                        selection_num = 1
+                        break
+
+
             elif initial_contact == "Interesting Facts" and initial_contact in available_questions:
                 facts = ["Spain won the 2026 FIFA World Cup", \
                 "The oldest person in recorded history was Jeanne Calment, who died at 122",\
