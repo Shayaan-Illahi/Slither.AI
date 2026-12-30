@@ -10,5 +10,5 @@ Built as my first milestone project while completing **Module 2 of Cisco's Pytho
 1. Make sure you have **Python 3** installed (or open this repo in **GitHub Codespaces**).
 2. Run the script in your terminal:
    ```bash
-   python Sliter-AI.py
+   python Slither-AI.py
    ```
